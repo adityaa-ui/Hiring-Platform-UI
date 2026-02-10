@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Job Market Analytics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="bg-overlay"></div>
+
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <section id="searchSection">
+    <h1>Job Market Analytics</h1>
+    <p>Search a role to explore salary, skills & market growth</p>
+
+    <select id="roleSelect">
+  <option value="">Select your profession</option>
+  <option>Data Engineer</option>
+  <option>Frontend Developer</option>
+  <option>Backend Developer</option>
+  <option>Machine Learning Engineer</option>
+  <option>DevOps Engineer</option>
+  <option>Data Analyst</option>
+</select>
+
+<button onclick="analyze()">Analyze</button>
+
+
+    <p id="status"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" hidden>
+    <h2 id="roleTitle"></h2>
+
+    <div class="summary">
+      <div><span>Salary</span><b id="salary"></b></div>
+      <div><span>Growth</span><b id="growth"></b></div>
+      <div><span>Demand</span><b id="demand"></b></div>
+    </div>
+
+    <h3>Skills Activity</h3>
+    <canvas id="bubbleChart"></canvas>
+
+    <div class="charts">
+      <div>
+        <h3>Salary Growth</h3>
+        <canvas id="salaryChart"></canvas>
+      </div>
+      <div>
+        <h3>Market Demand</h3>
+        <canvas id="demandChart"></canvas>
+      </div>
+    </div>
+
+    <button class="secondary" onclick="reset()">Search Another Role</button>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
